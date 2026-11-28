@@ -17,3 +17,18 @@ numerical = ["age", "creatinine_phosphokinase", "ejection_fraction", "platelets"
 
 print(data[numerical].describe())
 print(data[numerical].median())
+
+# target distribution
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+print(data["DEATH_EVENT"].value_counts())
+
+sns.countplot(x="DEATH_EVENT", data=data)
+plt.title("Number of patients by DEATH_EVENT")
+plt.show()
+
+# distribution of the numerical features
+data[numerical].hist(figsize=(12, 8), bins=20)
+plt.tight_layout()
+plt.show()
