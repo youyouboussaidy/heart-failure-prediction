@@ -32,3 +32,19 @@ plt.show()
 data[numerical].hist(figsize=(12, 8), bins=20)
 plt.tight_layout()
 plt.show()
+
+# outliers
+plt.figure(figsize=(12, 8))
+for i in range(len(numerical)):
+    plt.subplot(3, 3, i + 1)
+    sns.boxplot(y=data[numerical[i]])
+plt.tight_layout()
+plt.show()
+
+# correlation between the features
+plt.figure(figsize=(12, 9))
+sns.heatmap(data.corr(), annot=True, fmt=".2f", cmap="coolwarm")
+plt.title("Correlation matrix")
+plt.show()
+
+print(data.groupby("DEATH_EVENT")[numerical].mean())
