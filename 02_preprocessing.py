@@ -38,3 +38,16 @@ X_train[numerical] = scaler.fit_transform(X_train[numerical])
 X_test[numerical] = scaler.transform(X_test[numerical])
 
 print(X_train.head())
+
+
+# save the processed data
+import os
+
+os.makedirs("data_processed", exist_ok=True)
+
+X_train.to_csv("data_processed/X_train.csv", index=False)
+X_test.to_csv("data_processed/X_test.csv", index=False)
+y_train.to_csv("data_processed/y_train.csv", index=False)
+y_test.to_csv("data_processed/y_test.csv", index=False)
+
+print("processed data saved")
