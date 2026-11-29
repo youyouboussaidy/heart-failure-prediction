@@ -14,13 +14,6 @@ print(y.shape)
 
 
 
-
-
-
-
-
-
-
 # split train / test
 from sklearn.model_selection import train_test_split
 
@@ -30,3 +23,18 @@ X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_
 print(X_train.shape, X_test.shape)
 print(y_train.value_counts())
 print(y_test.value_counts())
+
+
+# scaling
+from sklearn.preprocessing import StandardScaler
+
+# binary columns (anaemia, diabetes, ...) are already 0/1 so no one-hot encoding is needed
+numerical = ["age", "creatinine_phosphokinase", "ejection_fraction", "platelets",
+             "serum_creatinine", "serum_sodium"]
+
+scaler = StandardScaler()
+# fit only on the train set so the test set stays unseen
+X_train[numerical] = scaler.fit_transform(X_train[numerical])
+X_test[numerical] = scaler.transform(X_test[numerical])
+
+print(X_train.head())
