@@ -5,8 +5,12 @@ data = pd.read_csv("heart_failure_clinical_records_dataset.csv")
 # no missing values in the dataset, so no imputation is needed
 print(data.isnull().sum().sum())
 
+
+# features = all the columns except DEATH_EVENT (the target) and time
 # time is removed because we don't know it when the patient arrives (data leakage)
-X = data.drop(columns=["DEATH_EVENT", "time"])
+features = ["age", "anaemia", "creatinine_phosphokinase", "diabetes", "ejection_fraction",
+            "high_blood_pressure", "platelets", "serum_creatinine", "serum_sodium", "sex", "smoking"]
+X = data[features]
 y = data["DEATH_EVENT"]
 
 print(X.shape)
@@ -21,8 +25,9 @@ from sklearn.model_selection import train_test_split
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
 
 print(X_train.shape, X_test.shape)
-print(y_train.value_counts())
-print(y_test.value_counts())
+print("deaths in train:", y_train.sum(), "/", len(y_train))
+print("deaths in test:", y_test.sum(), "/", len(y_test))
+
 
 
 # scaling
@@ -41,9 +46,7 @@ print(X_train.head())
 
 
 # save the processed data
-import os
 
-os.makedirs("data_processed", exist_ok=True)
 
 X_train.to_csv("data_processed/X_train.csv", index=False)
 X_test.to_csv("data_processed/X_test.csv", index=False)
