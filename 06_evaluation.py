@@ -53,3 +53,28 @@ plt.ylabel("True Positive Rate")
 plt.title("ROC curves")
 plt.legend()
 plt.show()
+
+# train vs test accuracy to check overfitting and underfitting
+from sklearn.metrics import accuracy_score
+
+names = []
+train_acc = []
+test_acc = []
+
+for name in models:
+    acc_train = accuracy_score(y_train, models[name].predict(X_train))
+    acc_test = accuracy_score(y_test, models[name].predict(X_test))
+    names.append(name)
+    train_acc.append(acc_train)
+    test_acc.append(acc_test)
+    print(name, "| train:", round(acc_train, 3), "| test:", round(acc_test, 3), "| gap:", round(acc_train - acc_test, 3))
+
+# a gap smaller than 0.10 means no big overfitting (Lecture 11)
+plt.figure(figsize=(10, 6))
+plt.plot(names, train_acc, marker="o", label="train accuracy")
+plt.plot(names, test_acc, marker="o", label="test accuracy")
+plt.ylim(0, 1)
+plt.ylabel("accuracy")
+plt.title("Train vs test accuracy")
+plt.legend()
+plt.show()
