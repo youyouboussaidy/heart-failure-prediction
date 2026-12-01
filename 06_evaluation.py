@@ -26,3 +26,30 @@ for name in models:
     print("precision:", round(precision_score(y_test, y_pred), 3))
     print("recall:", round(recall_score(y_test, y_pred), 3))
     print("f1-score:", round(f1_score(y_test, y_pred), 3))
+
+    # confusion matrices
+from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay, roc_curve, auc
+import matplotlib.pyplot as plt
+
+for name in models:
+    y_pred = models[name].predict(X_test)
+    cm = confusion_matrix(y_test, y_pred)
+    disp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=["no death", "death"])
+    disp.plot(cmap="Blues", colorbar=False)
+    plt.title(name)
+    plt.show()
+
+# ROC curves of the 3 models on the same graph
+plt.figure(figsize=(8, 6))
+for name in models:
+    y_scores = models[name].predict_proba(X_test)[:, 1]
+    fpr, tpr, thresholds = roc_curve(y_test, y_scores)
+    roc_auc = auc(fpr, tpr)
+    plt.plot(fpr, tpr, label=name + " (AUC = " + str(round(roc_auc, 2)) + ")")
+
+plt.plot([0, 1], [0, 1], linestyle="--", color="gray", label="random guess")
+plt.xlabel("False Positive Rate")
+plt.ylabel("True Positive Rate")
+plt.title("ROC curves")
+plt.legend()
+plt.show()
