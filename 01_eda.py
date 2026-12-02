@@ -14,7 +14,8 @@ print(data.isnull().sum())
 numerical = ["age", "creatinine_phosphokinase", "ejection_fraction", "platelets",
              "serum_creatinine", "serum_sodium", "time"]
 
-print(data[numerical].describe())
+print(data[["age", "creatinine_phosphokinase", "ejection_fraction"]].describe())
+print(data[["platelets", "serum_creatinine", "serum_sodium", "time"]].describe())
 
 # target distribution
 import matplotlib.pyplot as plt
