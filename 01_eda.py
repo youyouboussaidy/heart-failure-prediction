@@ -28,7 +28,7 @@ plt.bar(["no death", "death"], [survivors, deaths])
 plt.title("Number of patients by DEATH_EVENT")
 plt.show()
 
-# distribution of the numerical features (the histograms also show the outliers)
+# distribution of the numerical features
 data[numerical].hist(figsize=(12, 8), bins=20)
 plt.show()
 

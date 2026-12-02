@@ -69,8 +69,7 @@ for name in models:
     test_acc.append(acc_test)
     print(name, "| train:", round(acc_train, 3), "| test:", round(acc_test, 3), "| gap:", round(acc_train - acc_test, 3))
 
-# a gap smaller than 0.10 means no big overfitting (Lecture 11)
-plt.figure(figsize=(10, 6))
+# a gap smaller than 0.10 means no big overfitting
 plt.plot(names, train_acc, marker="o", label="train accuracy")
 plt.plot(names, test_acc, marker="o", label="test accuracy")
 plt.ylim(0, 1)

@@ -27,7 +27,6 @@ cv_scores = []
 
 for k in k_values:
     model = KNeighborsClassifier(n_neighbors=k)
-    # f1 is better than accuracy here because there are less deaths than survivals
     f1_cv = cross_val_score(model, X_train, y_train, cv=cv, scoring="f1").mean()
     acc_cv = cross_val_score(model, X_train, y_train, cv=cv, scoring="accuracy").mean()
     model.fit(X_train, y_train)
@@ -44,7 +43,7 @@ plt.title("KNN: train vs cross-validation accuracy")
 plt.legend()
 plt.show()
 
-# k = 1 and k = 3 overfit (gap > 10 points between train and cv)
+# k = 1 and k = 3 overfit
 # k = 5 has the best cv f1 with a small gap, so we keep k = 5
 best_knn = KNeighborsClassifier(n_neighbors=5)
 best_knn.fit(X_train, y_train)

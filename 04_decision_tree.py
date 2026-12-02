@@ -11,7 +11,7 @@ y_test = pd.read_csv("data_processed/y_test.csv")["DEATH_EVENT"]
 tree = DecisionTreeClassifier(random_state=42)
 tree.fit(X_train, y_train)
 
-# train accuracy = 1.0 so the tree learns the train set by heart (overfitting)
+# train accuracy = 1.0 so the tree learns the train set by heart
 print("train accuracy:", accuracy_score(y_train, tree.predict(X_train)))
 print("test accuracy:", accuracy_score(y_test, tree.predict(X_test)))
 
@@ -43,8 +43,8 @@ plt.title("Decision Tree: train vs cross-validation accuracy")
 plt.legend()
 plt.show()
 
-# from max_depth = 3 the gap between train and cv is more than 10 points (overfitting)
-# max_depth = 2 has the best cv f1 with a small gap
+# from max_depth = 3, overfitting
+# max_depth = 2
 best_tree = DecisionTreeClassifier(max_depth=2, random_state=42)
 best_tree.fit(X_train, y_train)
 
