@@ -18,7 +18,7 @@ coefs = pd.DataFrame({"feature": X_train.columns, "coefficient": log_reg.coef_[0
 print(coefs)
 
 # tuning of C with cross-validation
-# C controls the regularization: small C = strong regularization (simpler model)
+# C controls the regularization: small C = strong regularization
 from sklearn.model_selection import cross_val_score, StratifiedKFold
 import matplotlib.pyplot as plt
 
@@ -48,8 +48,6 @@ plt.title("Logistic Regression: train vs cross-validation accuracy")
 plt.legend()
 plt.show()
 
-# C = 0.01 underfits (f1 almost 0, the model predicts almost only "no death")
-# C = 10 has the best cv f1 and the gap stays small
 best_log_reg = LogisticRegression(C=10)
 best_log_reg.fit(X_train, y_train)
 
