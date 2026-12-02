@@ -46,8 +46,6 @@ print(X_train.head())
 
 
 # save the processed data
-
-
 X_train.to_csv("data_processed/X_train.csv", index=False)
 X_test.to_csv("data_processed/X_test.csv", index=False)
 y_train.to_csv("data_processed/y_train.csv", index=False)
