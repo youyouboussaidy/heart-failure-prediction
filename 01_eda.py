@@ -39,4 +39,5 @@ sns.heatmap(data.corr(), annot=True, cmap="coolwarm")
 plt.title("Correlation matrix")
 plt.show()
 
-print(data.groupby("DEATH_EVENT")[numerical].mean())
+print(data.groupby("DEATH_EVENT")[["age", "creatinine_phosphokinase", "ejection_fraction"]].mean())
+print(data.groupby("DEATH_EVENT")[["platelets", "serum_creatinine", "serum_sodium", "time"]].mean())
