@@ -5,6 +5,10 @@ data = pd.read_csv("heart_failure_clinical_records_dataset.csv")
 # no missing values in the dataset, no imputation is needed
 print(data.isnull().sum().sum())
 
+# check for duplicate rows and remove them if there are any
+print("duplicate rows:", data.duplicated().sum())
+data = data.drop_duplicates()
+print(data.shape)
 
 # features = all the columns except DEATH_EVENT and time
 # time is removed because we don't know it when the patient arrives
